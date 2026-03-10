@@ -120,10 +120,6 @@ func handleMergeFiles(c *gin.Context) {
 		return
 	}
 	c.FileAttachment(outputFinalA4, "documento_unido_A4.pdf")
-
-	// 6. Limpieza: Eliminar todos los archivos temporales (descomenta en producción)
-	defer os.RemoveAll("./tmp")
-	defer os.MkdirAll("./tmp", os.ModePerm)
 }
 
 // Función que se comunica con Docker (Gotenberg)
